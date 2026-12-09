@@ -1,6 +1,5 @@
-import type { SignIn } from "@clerk/nextjs";
 import Link from "next/link";
-import { Suspense, type ComponentProps, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import styles from "./staff-auth.module.css";
 
 export const staffAuthAppearance = {
@@ -14,9 +13,10 @@ export const staffAuthAppearance = {
     rootBox: styles.clerkRoot,
     cardBox: styles.clerkCard,
   },
-} satisfies NonNullable<ComponentProps<typeof SignIn>["appearance"]>;
+};
 
-export function StaffAuth({ children }: Readonly<{ children: ReactNode }>) {
+/** Give both Clerk forms the same branding and loading state. */
+export function StaffAuth({ children }: { children: ReactNode }) {
   return (
     <main className={styles.page}>
       <div className={styles.shell}>

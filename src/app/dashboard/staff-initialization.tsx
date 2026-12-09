@@ -1,55 +1,41 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { synchronizeStaffUser } from "./synchronize-staff-user";
+import type { WorkspaceError } from "../../lib/tenants";
 
-type SyncStatus = "pending" | Awaited<ReturnType<typeof synchronizeStaffUser>>;
-
-export function StaffInitialization() {
-  const [status, setStatus] = useState<SyncStatus>("pending");
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let current = true;
-    void synchronizeStaffUser().then(
-      (result) => {
-        if (current) setStatus(result);
-      },
-      () => {
-        if (current) setStatus("unavailable");
-      },
-    );
-    return () => {
-      current = false;
-    };
-  }, [attempt]);
-
-  if (status === "pending") {
-    return <p role="status">Preparing your staff account…</p>;
-  }
-  if (status === "ready") {
-    return <p role="status">Your staff account is ready.</p>;
-  }
+/** Explain a failed account or workspace check and give the user a recovery path. */
+export function StaffInitialization({
+  status,
+  retryPath,
+}: {
+  status: WorkspaceError;
+  retryPath: string;
+}) {
   if (status === "sign-in-required") {
-    return <p role="alert">Your session could not be verified. <Link href="/sign-in">Sign in again</Link>.</p>;
+    return (
+      <p role="alert">
+        Your session could not be verified. <Link href="/sign-in">Sign in again</Link>.
+      </p>
+    );
+  }
+  if (status === "disabled") {
+    return <p role="alert">Your staff account is disabled. Contact support for access.</p>;
   }
   if (status === "ineligible") {
-    return <p role="alert">Your account could not be synchronized. Check that your primary email is verified or contact support.</p>;
+    return <p role="alert">Verify your primary email before opening a workspace, or contact support.</p>;
+  }
+
+  let message = "The workspace service is temporarily unavailable. Try again in a moment.";
+  if (status === "account-required") {
+    message = "An active staff account is required. Retry account setup or contact support.";
+  } else if (status === "workspace-unavailable") {
+    message = "This workspace is no longer available to your account.";
   }
 
   return (
     <>
-      <p role="alert">Account synchronization is temporarily unavailable.</p>
-      <button
-        type="button"
-        onClick={() => {
-          setStatus("pending");
-          setAttempt((previous) => previous + 1);
-        }}
-      >
-        Retry account sync
-      </button>
+      <p role="alert">{message}</p>
+      <form action={retryPath} method="get">
+        <button type="submit">Try again</button>
+      </form>
     </>
   );
 }

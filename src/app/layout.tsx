@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: "VoxFlow AI",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+/** Set up Clerk for every page and show account links for the current session. */
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                   <Link href="/sign-up">Staff sign up</Link>
                 </Show>
                 <Show when="signed-in">
-                  <Link href="/dashboard">Dashboard</Link>
+                  <Link href="/dashboard" prefetch={false}>Dashboard</Link>
                   <UserButton />
                 </Show>
               </Suspense>

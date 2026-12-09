@@ -31,3 +31,11 @@ pnpm start --hostname localhost
 ```
 
 Use a browser for Clerk development sign-in. The development handshake returned 403 to Python's default HTTP User-Agent. A browser-style, cookie-aware HTTP check followed the handshake successfully. A production preview bound to `127.0.0.1` produced a Next.js proxy socket reset while forwarding to `localhost`. Binding and visiting `localhost` resolved it in the tested preview.
+
+## Business onboarding
+
+Use the local FastAPI server with migrations through 14. The frontend reads `VOXFLOW_API_URL` on the server and defaults to `http://127.0.0.1:8000`. After signing in, open `/dashboard`. Accounts with zero active memberships go to `/onboarding`. Accounts with one membership can open its workspace immediately. Accounts with several memberships choose from a list, and the selected workspace is carried in the dashboard URL so refresh can restore it.
+
+The onboarding form sends the name and slug through a Next.js Server Action. FastAPI verifies the Clerk token and creates the workspace. After a confirmed response, the browser opens the dashboard for the created workspace. If account setup, membership retrieval, or creation fails, the UI shows a recovery message.
+
+For the integration flow, implementation walkthrough and manual browser checks, see the shared workspace's `docs/implementation/PHASE_3_5_3_BUSINESS_ONBOARDING.md`.

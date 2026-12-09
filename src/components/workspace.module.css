@@ -1,0 +1,145 @@
+.page {
+  box-sizing: border-box;
+  min-height: calc(100svh - 3rem);
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: #edf3ee;
+  color: #122923;
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid #d8e4dc;
+  border-radius: 1.25rem;
+  background: #f9fbf8;
+  box-shadow: 0 1rem 3rem #173b2518;
+  overflow-wrap: anywhere;
+}
+
+.card h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.card a {
+  color: #115e53;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intro,
+.hint {
+  color: #415950;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #859d91;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.error {
+  padding: 0.75rem;
+  border-radius: 0.65rem;
+  background: #fff0ed;
+  color: #872e24;
+}
+
+.primary {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #115e53;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.card :focus-visible {
+  outline: 2px solid #115e53;
+  outline-offset: 3px;
+}
+
+.workspaces {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.workspaces a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border: 1px solid #d8e4dc;
+  border-radius: 0.65rem;
+  text-decoration: none;
+}
+
+.workspaces a:hover {
+  border-color: #115e53;
+}
+
+.workspaces span {
+  color: #415950;
+  font-size: 0.9rem;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.details dt {
+  font-weight: 600;
+}
+
+.details dd {
+  margin: 0;
+}

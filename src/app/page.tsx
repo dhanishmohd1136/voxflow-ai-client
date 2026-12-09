@@ -1,3 +1,4 @@
+/** Show the public VoxFlow AI home page. */
 export default function HomePage() {
   return (
     <main>

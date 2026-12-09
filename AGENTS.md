@@ -2,6 +2,16 @@
 
 Inherit repository AGENTS.md. Scope: `client/` only unless a coordinated API change is requested.
 
+## Beginner-to-Intermediate Readable Coding Standards
+
+- Write code for a reader who knows language fundamentals, basic object-oriented programming, exceptions, type hints, SQL joins, and the project's framework basics.
+- Use descriptive names, small functions, explicit conditionals and ordinary loops when they make the flow easier to read. Introduce abstractions only when they solve a concrete problem.
+- Write meaningful Google-style docstrings for application-defined Python functions, methods and classes. Explain purpose, inputs, results and relevant exceptions. Add JSDoc to important TypeScript functions and components.
+- Put helpful comments beside important decisions. Explain necessary advanced concepts, especially where they enforce security or correctness.
+- Preserve existing behavior, contracts and security controls during readability changes.
+- In the change report, list new and modified functions and explain what each important function does.
+- Use plain props and state where practical. Explain server/client boundaries and why authentication and private API calls stay server-side.
+
 ## Stack and structure
 Use Next.js, React and TypeScript; follow installed package versions and existing router/style conventions. If starting fresh, prefer App Router and a simple responsive component system. Proposed structure: `src/app/`, `src/components/`, `src/features/`, `src/lib/api/`, `src/hooks/`, `src/types/`. Do not add a state library or UI framework without a concrete need.
 

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Staff sign up | VoxFlow AI",
 };
 
+/** Show Clerk's registration form inside the shared staff account layout. */
 export default function SignUpPage() {
   return (
     <StaffAuth>
