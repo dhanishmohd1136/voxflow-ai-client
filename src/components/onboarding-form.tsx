@@ -52,7 +52,7 @@ export function OnboardingForm() {
     try {
       const result = await createTenant(new FormData(event.currentTarget));
       if ("tenantId" in result) {
-        router.replace(`/dashboard?workspace=${encodeURIComponent(result.tenantId)}`);
+        router.replace(`/dashboard/${encodeURIComponent(result.tenantId)}`);
         return;
       }
       setError(result.error);

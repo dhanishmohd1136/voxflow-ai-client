@@ -7,7 +7,8 @@ export default clerkMiddleware(
 
     const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
     const isOnboarding = pathname === "/onboarding" || pathname.startsWith("/onboarding/");
-    if (isDashboard || isOnboarding) {
+    const isWorkspaces = pathname === "/workspaces" || pathname.startsWith("/workspaces/");
+    if (isDashboard || isOnboarding || isWorkspaces) {
       await auth.protect();
     }
   },
@@ -19,6 +20,7 @@ export const config = {
   matcher: [
     "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/dashboard/:path*",
+    "/workspaces/:path*",
     "/(api|trpc)(.*)",
     "/__clerk/(.*)",
   ],

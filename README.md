@@ -21,7 +21,7 @@ From the parent VoxFlow workspace, `npm --prefix client run dev -- --hostname lo
 
 Use the existing Clerk development application's `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` in the ignored local environment. Keep the secret server-side. The Clerk development instance controls which authentication methods appear. VoxFlow requires Google and email verification codes for staff, with other sign-in methods disabled.
 
-Open `http://localhost:3000` and use that hostname throughout the auth flow. The home page is public. Staff can sign in or sign up at `/sign-in` and `/sign-up`. `/dashboard` and its descendants require a Clerk session. The signed-in account menu provides profile management and sign-out. Tenant membership and roles are managed in PostgreSQL.
+Open `http://localhost:3000` and use that hostname throughout the auth flow. The home page is public. Staff can sign in or sign up at `/sign-in` and `/sign-up`. `/dashboard` and its descendants, `/workspaces`, and `/onboarding` require a Clerk session. The signed-in account menu provides profile management and sign-out. Tenant membership and roles are managed in PostgreSQL.
 
 ```sh
 pnpm lint
@@ -34,8 +34,8 @@ Use a browser for Clerk development sign-in. The development handshake returned 
 
 ## Business onboarding
 
-Use the local FastAPI server with migrations through 14. The frontend reads `VOXFLOW_API_URL` on the server and defaults to `http://127.0.0.1:8000`. After signing in, open `/dashboard`. Accounts with zero active memberships go to `/onboarding`. Accounts with one membership can open its workspace immediately. Accounts with several memberships choose from a list, and the selected workspace is carried in the dashboard URL so refresh can restore it.
+Use the local FastAPI server with migrations through 14. The frontend reads `VOXFLOW_API_URL` on the server and defaults to `http://127.0.0.1:8000`. After signing in, open `/dashboard`. Accounts with zero active memberships go to `/onboarding`. Accounts with one membership open `/dashboard/<tenant-id>`. Accounts with several memberships choose from `/workspaces`. The tenant dashboard verifies access with FastAPI on navigation and refresh.
 
-The onboarding form sends the name and slug through a Next.js Server Action. FastAPI verifies the Clerk token and creates the workspace. After a confirmed response, the browser opens the dashboard for the created workspace. If account setup, membership retrieval, or creation fails, the UI shows a recovery message.
+The onboarding form sends the name and slug through a Next.js Server Action. FastAPI verifies the Clerk token and creates the workspace. After a confirmed response, the browser opens the dashboard for the created workspace. The workspace picker also links to the same form to create another business. If account setup, membership retrieval, or creation fails, the UI shows a recovery message.
 
-For the integration flow, implementation walkthrough and manual browser checks, see the shared workspace's `docs/implementation/PHASE_3_5_3_BUSINESS_ONBOARDING.md`.
+For the integration flow, implementation walkthrough and manual browser checks, see the shared workspace's `docs/implementation/PHASE_3_5_4_WORKSPACE_SELECTION.md`.

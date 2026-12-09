@@ -55,6 +55,7 @@ export async function createTenant(formData: FormData): Promise<CreateResult> {
       const membership = await response.json();
       if (isTenantMembership(membership) && membership.role === "owner") {
         revalidatePath("/dashboard");
+        revalidatePath("/workspaces");
         return { tenantId: membership.tenant.id };
       }
     }

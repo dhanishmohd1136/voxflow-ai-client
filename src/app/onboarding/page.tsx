@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { OnboardingForm } from "../../components/onboarding-form";
 import styles from "../../components/workspace.module.css";
 import { getTenantMemberships } from "../../lib/tenants";
@@ -10,12 +9,9 @@ export const metadata: Metadata = {
   title: "Create your business | VoxFlow AI",
 };
 
-/** Render onboarding for a signed-in staff account with a verified empty membership list. */
+/** Render the creation form for an active account creating its first or an additional workspace. */
 export default async function OnboardingPage() {
   const result = await getTenantMemberships();
-  if (result.status === "ready" && result.memberships.length > 0) {
-    redirect("/dashboard");
-  }
 
   return (
     <main className={styles.page}>
@@ -24,7 +20,10 @@ export default async function OnboardingPage() {
         <h1 id="onboarding-heading">Create your business</h1>
         {result.status === "ready" ? (
           <>
-            <p className={styles.intro}>Set up a workspace for your business to get started.</p>
+            <p className={styles.intro}>Set up a workspace for your business.</p>
+            {result.memberships.length > 0 && (
+              <Link href="/workspaces" prefetch={false}>Back to workspaces</Link>
+            )}
             <OnboardingForm />
           </>
         ) : (

@@ -3,14 +3,14 @@ export const maxBusinessSlugLength = 100;
 
 export type WorkspaceFields = { name: string; slug: string };
 
-/** Suggest a lowercase slug from the business name and limit it to the API's length. */
-export function generateSlug(name: string): string {
+/** Suggest a lowercase slug and limit it to the requested API length. */
+export function generateSlug(name: string, maxLength = maxBusinessSlugLength): string {
   return name.normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+/, "")
-    .slice(0, maxBusinessSlugLength)
+    .slice(0, maxLength)
     .replace(/-+$/, "");
 }
 

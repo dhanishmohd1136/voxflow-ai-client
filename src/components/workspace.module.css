@@ -112,7 +112,8 @@
   list-style: none;
 }
 
-.workspaces a {
+.workspaces a,
+.currentWorkspace {
   display: grid;
   gap: 0.2rem;
   padding: 0.75rem;
@@ -142,4 +143,74 @@
 
 .details dd {
   margin: 0;
+}
+
+.currentWorkspace {
+  background: #edf3ee;
+}
+
+.sectionHeading {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.categoryCard {
+  width: min(100%, 68rem);
+}
+
+.categoryFields {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  max-width: 34rem;
+}
+
+.categoryFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.categoryFields textarea,
+.categoryFilters select {
+  min-height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid #859d91;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.categoryTableRegion {
+  overflow-x: auto;
+}
+
+.categoryTable {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 37rem;
+  text-align: left;
+}
+
+.categoryTable th,
+.categoryTable td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #d8e4dc;
+  vertical-align: top;
+}
+
+.categoryTable td form {
+  margin-top: 0.5rem;
+}
+
+.categoryNav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
 }
