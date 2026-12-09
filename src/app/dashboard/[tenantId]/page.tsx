@@ -58,6 +58,7 @@ export default async function TenantDashboardPage({ params }: TenantDashboardPro
           <dd>{role}</dd>
         </dl>
         <Link href={`/dashboard/${tenant.id}/categories`} prefetch={false}>Categories</Link>
+        {" · "}<Link href={`/dashboard/${tenant.id}/products`} prefetch={false}>Products</Link>
         <nav aria-labelledby="workspace-switcher-heading">
           <h2 id="workspace-switcher-heading" className={styles.sectionHeading}>Switch workspace</h2>
           <WorkspaceList memberships={result.memberships} currentMembership={details.membership} />

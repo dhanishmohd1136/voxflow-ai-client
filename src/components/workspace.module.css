@@ -214,3 +214,19 @@
   gap: 1rem;
   margin-top: 1rem;
 }
+
+.productAttributes {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.categoryFields select {
+  min-height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid #859d91;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
